@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>inforrun — Komunitas Lari Purwokerto</title>
+  <meta name="description" content="Hub informasi komunitas lari Purwokerto: kalender event besar, rute lokal Banyumas, kalkulator FatMax berbasis jarak, jadwal latihan, dan ekosistem pelari." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Boxicons v2 -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="inforrun beranda">
+        <span class="brand-mark"><i class="bx bx-run"></i></span>
+        <span class="brand-text">infor<strong>run</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#event">Event</a>
+        <a href="#rute">Rute PWT</a>
+        <a href="#fatmax">FatMax</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#zona">Zona Pace</a>
+        <a href="#ekosistem">Ekosistem</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://www.strava.com/clubs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <i class="bx bx-line-chart"></i>
+          <span>Strava Club</span>
+        </a>
+        <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>Gabung Komunitas</span>
+          <i class="bx bx-right-arrow-alt"></i>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title hero-anim" style="--delay: 0.14s">
+            Lari Lebih Terarah di <span class="text-accent">Purwokerto</span>.
+          </h1>
+
+          <p class="hero-desc hero-anim" style="--delay: 0.22s">
+            Satu halaman ringkas untuk agenda race nasional, rute favorit dari GOR Satria hingga Baturraden, kalkulator FatMax berbasis jarak, serta direktori ekosistem pelari lokal.
+          </p>
+
+          <div class="hero-cta hero-anim" style="--delay: 0.30s">
+            <a href="#fatmax" class="btn btn-primary btn-lg">
+              <span>Hitung Zona FatMax</span>
+              <i class="bx bx-flame"></i>
+            </a>
+            <a href="#event" class="btn btn-outline btn-lg">
+              <i class="bx bx-calendar-event"></i>
+              <span>Kalender Event</span>
+            </a>
+          </div>
+
+          <div class="hero-stats hero-anim" style="--delay: 0.38s">
+            <div class="stat-item">
+              <strong class="stat-num" data-count="6" data-suffix="+">0</strong>
+              <span>Event Utama</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong class="stat-num" data-count="5" data-suffix=" Rute">0</strong>
+              <span>Jalur Purwokerto</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong class="stat-num" data-count="4" data-suffix="x/Mgg">0</strong>
+              <span>Sesi Rutin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sporty Minimalist Live Card -->
+        <div class="hero-visual hero-anim" style="--delay: 0.25s">
+          <div class="status-card">
+            <div class="status-card__top">
+              <div class="location-chip">
+                <i class="bx bxs-map"></i>
+                <span>Purwokerto, ID</span>
+              </div>
+            </div>
+
+            <div class="clock-display">
+              <span class="clock-label">Waktu Lokal</span>
+              <div class="clock-time" id="wibClock">--:--:--</div>
+              <p class="clock-window" id="runWindowText">Memuat rekomendasi jendela lari...</p>
+            </div>
+
+            <div class="mini-track" aria-hidden="true">
+              <svg viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="mini-track-bg" d="M12 68 C 60 68, 72 22, 128 32 C 180 42, 204 70, 250 34 C 276 14, 294 20, 308 18" stroke-width="4" stroke-linecap="round" />
+                <path class="mini-track-line" d="M12 68 C 60 68, 72 22, 128 32 C 180 42, 204 70, 250 34 C 276 14, 294 20, 308 18" stroke-width="4" stroke-linecap="round" />
+                <circle class="mini-track-dot" cx="308" cy="18" r="6" />
+              </svg>
+              <div class="mini-track-caption">
+                <span><i class="bx bx-trending-up"></i> GOR Satria &rarr; Baturraden</span>
+                <span>Elevasi +340m</span>
+              </div>
+            </div>
+
+            <div class="status-card__links">
+              <a href="https://maps.google.com/?q=GOR+Satria+Purwokerto" target="_blank" rel="noopener noreferrer" class="quick-ext-link">
+                <span><i class="bx bx-navigation"></i> Titik Kumpul GOR Satria</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+              <a href="https://www.strava.com/clubs" target="_blank" rel="noopener noreferrer" class="quick-ext-link">
+                <span><i class="bx bx-trophy"></i> Leaderboard Strava PWT</span>
+                <i class="bx bx-link-external"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Marquee Strip (Kata-Kata Motivasi) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i class="bx bxs-bolt"></i> SETIAP KILOMETER MEMBENTUK VERSI TERBAIKMU</span>
+        <span><i class="bx bxs-bolt"></i> KONSISTEN LEBIH KUAT DARI SEKADAR CEPAT</span>
+        <span><i class="bx bxs-bolt"></i> LANGKAH PELAN TETAP MENGALAHKAN DIAM</span>
+        <span><i class="bx bxs-bolt"></i> PERCAYA PROSES, NIKMATI SETIAP NAPAS</span>
+        <span><i class="bx bxs-bolt"></i> DISIPLIN PAGI HARI, MEDALI DI GARIS FINIS</span>
+        <span><i class="bx bxs-bolt"></i> TIDAK ADA PACE YANG TERLALU LAMBAT</span>
+        <span><i class="bx bxs-bolt"></i> TANJAKAN HARI INI ADALAH KEKUATAN ESOK HARI</span>
+        <span><i class="bx bxs-bolt"></i> LARI BERSAMA, TUMBUH LEBIH KUAT</span>
+
+        <!-- Duplikasi identik agar looping animasi tetap mulus tanpa putus -->
+        <span><i class="bx bxs-bolt"></i> SETIAP KILOMETER MEMBENTUK VERSI TERBAIKMU</span>
+        <span><i class="bx bxs-bolt"></i> KONSISTEN LEBIH KUAT DARI SEKADAR CEPAT</span>
+        <span><i class="bx bxs-bolt"></i> LANGKAH PELAN TETAP MENGALAHKAN DIAM</span>
+        <span><i class="bx bxs-bolt"></i> PERCAYA PROSES, NIKMATI SETIAP NAPAS</span>
+        <span><i class="bx bxs-bolt"></i> DISIPLIN PAGI HARI, MEDALI DI GARIS FINIS</span>
+        <span><i class="bx bxs-bolt"></i> TIDAK ADA PACE YANG TERLALU LAMBAT</span>
+        <span><i class="bx bxs-bolt"></i> TANJAKAN HARI INI ADALAH KEKUATAN ESOK HARI</span>
+        <span><i class="bx bxs-bolt"></i> LARI BERSAMA, TUMBUH LEBIH KUAT</span>
+      </div>
+    </div>
+
+    <!-- Section: Major Running Events -->
+    <section class="section" id="event">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Kalender Race</span>
+            <h2>Event Lari Besar &amp; Regional</h2>
+            <p>Akses langsung ke halaman resmi race favorit komunitas pelari Purwokerto.</p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter wilayah event">
+            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+            <button class="filter-btn" data-filter="jateng" role="tab" aria-selected="false">Jawa Tengah</button>
+            <button class="filter-btn" data-filter="nasional" role="tab" aria-selected="false">Nasional</button>
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+          <article class="event-card" data-category="jateng" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--orange">Home Race</span>
+              <span class="event-code">PWTHM</span>
+            </div>
+            <h3>Purwokerto Half Marathon</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> Menara Teratai, Purwokerto</span>
+              <span><i class="bx bx-flag"></i> 5K &bull; 10K &bull; 21K</span>
+            </p>
+            <p class="event-desc">Ajang half marathon kebanggaan Banyumas dengan rute ikonik pusat kota hingga panorama kaki Gunung Slamet.</p>
+            <a href="https://purwokertohalfmarathon.com/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Kunjungi Web Resmi</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+
+          <article class="event-card" data-category="nasional" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--sky">World Athletics Label</span>
+              <span class="event-code">JRF</span>
+            </div>
+            <h3>Jakarta Running Festival</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> GBK Senayan, Jakarta</span>
+              <span><i class="bx bx-flag"></i> 5K &bull; 10K &bull; HM &bull; FM</span>
+            </p>
+            <p class="event-desc">Festival lari berskala internasional di ibu kota dengan jalur datar cepat yang ramah untuk mencetak Personal Best.</p>
+            <a href="https://jakartarunningfestival.id/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Kunjungi Web Resmi</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+
+          <article class="event-card" data-category="nasional" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--sky">City Marathon</span>
+              <span class="event-code">JAKIM</span>
+            </div>
+            <h3>Jakarta International Marathon</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> Monas &ndash; GBK, Jakarta</span>
+              <span><i class="bx bx-flag"></i> 10K &bull; 21K &bull; 42K</span>
+            </p>
+            <p class="event-desc">Lomba maraton steril kendaraan yang melintasi landmark bersejarah Jakarta dengan dukungan cheering meriah.</p>
+            <a href="https://jakim.id/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Kunjungi Web Resmi</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+
+          <article class="event-card" data-category="jateng" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--sky">Heritage Run</span>
+              <span class="event-code">MNR</span>
+            </div>
+            <h3>Mangkunegaran Run</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> Pura Mangkunegaran, Solo</span>
+              <span><i class="bx bx-flag"></i> 5K &bull; 10K &bull; 21K</span>
+            </p>
+            <p class="event-desc">Perpaduan olahraga dan budaya Jawa di jantung Kota Surakarta, mudah diakses rombongan pelari dari Purwokerto.</p>
+            <a href="https://www.instagram.com/mangkunegaranrun/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Info Resmi Race</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+
+          <article class="event-card" data-category="nasional" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--sky">Sustainable Race</span>
+              <span class="event-code">AstraHM</span>
+            </div>
+            <h3>Astra Half Marathon</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> Astra Biz Center, BSD</span>
+              <span><i class="bx bx-flag"></i> 5K &bull; 10K &bull; 21K</span>
+            </p>
+            <p class="event-desc">Race tahunan dengan manajemen rute rapi, konsep ramah lingkungan, dan jalur lebar untuk pacing konsisten.</p>
+            <a href="https://astrahalfmarathon.com/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Kunjungi Web Resmi</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+
+          <article class="event-card" data-category="jateng" data-reveal>
+            <div class="event-card__head">
+              <span class="badge badge--orange">Jateng Icon</span>
+              <span class="event-code">BorMar</span>
+            </div>
+            <h3>Borobudur Marathon</h3>
+            <p class="event-meta">
+              <span><i class="bx bx-map"></i> Taman Lumbini, Magelang</span>
+              <span><i class="bx bx-flag"></i> 10K &bull; 21K &bull; 42K</span>
+            </p>
+            <p class="event-desc">Maraton ikonik Jawa Tengah dengan atmosfer desa budaya, tanjakan menantang, dan energi warga yang legendaris.</p>
+            <a href="https://borobudurmarathon.com/" target="_blank" rel="noopener noreferrer" class="card-link">
+              <span>Kunjungi Web Resmi</span>
+              <i class="bx bx-link-external"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Purwokerto Routes with Animated SVG Elevation -->
+    <section class="section section--tinted" id="rute">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Eksplorasi Lokal</span>
+            <h2>Saran Jalur Lari Purwokerto</h2>
+            <p>Pilih rute untuk melihat profil elevasi dan langsung buka navigasi titik mulai di Google Maps.</p>
+          </div>
+        </div>
+
+        <div class="route-layout" data-reveal>
+          <div class="route-list" id="routeList" role="tablist" aria-label="Daftar rute lari Purwokerto">
+            <button class="route-tab is-active" data-route="gor" role="tab" aria-selected="true">
+              <div class="route-tab__info">
+                <strong>GOR Satria Loop</strong>
+                <span>5.0 KM &bull; Flat &amp; Speedwork</span>
+              </div>
+              <i class="bx bx-chevron-right"></i>
+            </button>
+
+            <button class="route-tab" data-route="teratai" role="tab" aria-selected="false">
+              <div class="route-tab__info">
+                <strong>Alun-Alun &ndash; Menara Teratai</strong>
+                <span>7.2 KM &bull; Rolling City Run</span>
+              </div>
+              <i class="bx bx-chevron-right"></i>
+            </button>
+
+            <button class="route-tab" data-route="unsoed" role="tab" aria-selected="false">
+              <div class="route-tab__info">
+                <strong>Unsoed &ndash; Karangwangkal</strong>
+                <span>8.5 KM &bull; Teduh &amp; Tempo</span>
+              </div>
+              <i class="bx bx-chevron-right"></i>
+            </button>
+
+            <button class="route-tab" data-route="sudirman" role="tab" aria-selected="false">
+              <div class="route-tab__info">
+                <strong>Jl. Sudirman &ndash; Andhang Pangrenan</strong>
+                <span>10.0 KM &bull; Boulevard Cepat</span>
+              </div>
+              <i class="bx bx-chevron-right"></i>
+            </button>
+
+            <button class="route-tab" data-route="baturraden" role="tab" aria-selected="false">
+              <div class="route-tab__info">
+                <strong>Baturraden Hill Climb</strong>
+                <span>15.0 KM &bull; Tanjakan Slamet</span>
+              </div>
+              <i class="bx bx-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="route-detail" id="routeDetail">
+            <div class="route-detail__header">
+              <div>
+                <span class="badge badge--orange" id="routeLevel">Ramah Pemula</span>
+                <h3 id="routeTitle">GOR Satria Loop</h3>
+              </div>
+              <a href="https://maps.google.com/?q=GOR+Satria+Purwokerto" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="routeMapLink">
+                <i class="bx bx-map-pin"></i>
+                <span>Buka Google Maps</span>
+              </a>
+            </div>
+
+            <p class="route-desc" id="routeDesc">
+              Jalur favorit pelari Purwokerto dengan permukaan aspal mulus, minim persimpangan kendaraan pada pagi hari, serta akses mudah ke area parkir dan hidrasi.
+            </p>
+
+            <div class="elevation-box">
+              <div class="elevation-box__label">
+                <span><i class="bx bx-area"></i> Profil Elevasi Rute</span>
+                <span id="routeElevationPeak">Gain +18 m</span>
+              </div>
+              <svg class="elevation-svg" viewBox="0 0 500 140" preserveAspectRatio="none" aria-label="Grafik elevasi rute">
+                <defs>
+                  <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f97316" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#f97316" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="35" x2="500" y2="35" class="elev-grid" />
+                <line x1="0" y1="75" x2="500" y2="75" class="elev-grid" />
+                <line x1="0" y1="115" x2="500" y2="115" class="elev-grid" />
+
+                <path id="elevArea" class="elev-area" d="" fill="url(#elevGrad)" />
+                <path id="elevLine" class="elev-line" d="" fill="none" />
+                <circle id="elevDot" class="elev-dot" cx="490" cy="100" r="6" />
+              </svg>
+            </div>
+
+            <div class="route-metrics">
+              <div class="metric-pill">
+                <i class="bx bx-ruler"></i>
+                <div>
+                  <small>Jarak</small>
+                  <strong id="routeDist">5.0 KM</strong>
+                </div>
+              </div>
+              <div class="metric-pill">
+                <i class="bx bx-trending-up"></i>
+                <div>
+                  <small>Elevasi</small>
+                  <strong id="routeElev">+18 m</strong>
+                </div>
+              </div>
+              <div class="metric-pill">
+                <i class="bx bx-layer"></i>
+                <div>
+                  <small>Permukaan</small>
+                  <strong id="routeSurface">Aspal &amp; Track</strong>
+                </div>
+              </div>
+              <div class="metric-pill">
+                <i class="bx bx-sun"></i>
+                <div>
+                  <small>Waktu Ideal</small>
+                  <strong id="routeBestTime">05.15 &ndash; 07.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: FatMax Calculator (Distance-Integrated + Browser Cache) -->
+    <section class="section" id="fatmax">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Kalkulator Fisiologi</span>
+            <h2>Kalkulator FatMax &amp; Jarak Lari</h2>
+            <p>Hitung zona detak jantung pembakaran lemak optimal dan estimasi oksidasi lemak berdasarkan jarak lari. Tersimpan otomatis di cache browser.</p>
+          </div>
+          <div class="cache-pill" id="fmCacheStatus">
+            <i class="bx bx-hdd"></i>
+            <span>Cache Lokal Aktif</span>
+          </div>
+        </div>
+
+        <div class="fatmax-layout" data-reveal>
+          <!-- Input Panel -->
+          <div class="fatmax-form-card">
+            <div class="fatmax-presets">
+              <span class="preset-label"><i class="bx bx-map-pin"></i> Preset Jarak Rute Purwokerto:</span>
+              <div class="preset-chips" id="fmPresetChips">
+                <button type="button" class="preset-chip is-active" data-dist="5">GOR Satria 5K</button>
+                <button type="button" class="preset-chip" data-dist="7.2">Teratai 7.2K</button>
+                <button type="button" class="preset-chip" data-dist="8.5">Unsoed 8.5K</button>
+                <button type="button" class="preset-chip" data-dist="10">Sudirman 10K</button>
+                <button type="button" class="preset-chip" data-dist="15">Baturraden 15K</button>
+              </div>
+            </div>
+
+            <div class="fm-grid">
+              <div class="fm-field">
+                <label for="fmAge">Usia <span>(tahun)</span></label>
+                <div class="fm-input-wrap">
+                  <i class="bx bx-user"></i>
+                  <input type="number" id="fmAge" min="15" max="80" step="1" value="26" />
+                </div>
+              </div>
+
+              <div class="fm-field">
+                <label for="fmRhr">Resting HR <span>(bpm)</span></label>
+                <div class="fm-input-wrap">
+                  <i class="bx bx-heart"></i>
+                  <input type="number" id="fmRhr" min="38" max="100" step="1" value="58" />
+                </div>
+              </div>
+
+              <div class="fm-field">
+                <label for="fmWeight">Berat Badan <span>(kg)</span></label>
+                <div class="fm-input-wrap">
+                  <i class="bx bx-body"></i>
+                  <input type="number" id="fmWeight" min="35" max="150" step="0.5" value="65" />
+                </div>
+              </div>
+
+              <div class="fm-field">
+                <label for="fmDistance">Jarak Lari <span>(km)</span></label>
+                <div class="fm-input-wrap">
+                  <i class="bx bx-ruler"></i>
+                  <input type="number" id="fmDistance" min="1" max="50" step="0.1" value="5" />
+                </div>
+              </div>
+
+              <div class="fm-field fm-field--full">
+                <div class="fm-label-row">
+                  <label for="fmPace">Estimasi Pace FatMax</label>
+                  <strong id="fmPaceDisplay">7:00 min/km</strong>
+                </div>
+                <input type="range" id="fmPace" class="fm-range" min="4.5" max="10" step="0.25" value="7" />
+                <div class="fm-range-hints">
+                  <span>4:30 (Cepat)</span>
+                  <span>7:00 (Aerobic)</span>
+                  <span>10:00 (Santai)</span>
+                </div>
+              </div>
+
+              <div class="fm-field fm-field--full">
+                <label>Tingkat Kebugaran Aerobik</label>
+                <div class="level-segmented" id="fmLevelGroup" role="radiogroup" aria-label="Tingkat kebugaran">
+                  <button type="button" class="level-btn" data-level="beginner" aria-checked="false">Pemula</button>
+                  <button type="button" class="level-btn is-active" data-level="intermediate" aria-checked="true">Menengah</button>
+                  <button type="button" class="level-btn" data-level="advanced" aria-checked="false">Terlatih</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="fm-actions">
+              <button type="button" class="btn btn-primary" id="fmSaveHistory">
+                <i class="bx bx-bookmark-plus"></i>
+                <span>Simpan ke Riwayat Cache</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="fmResetCache">
+                <i class="bx bx-reset"></i>
+                <span>Reset Cache</span>
+              </button>
+            </div>
+
+            <p class="fm-note">
+              <i class="bx bx-info-circle"></i>
+              Estimasi memakai rumus Tanaka (HRmax) &amp; Karvonen (HRR). Hasil tidak dikirim ke server dan hanya tersimpan di browser perangkatmu.
+            </p>
+          </div>
+
+          <!-- Output Panel (30% Slate Contrast) -->
+          <div class="fatmax-result-card">
+            <div class="fm-hero-result">
+              <div class="fm-hero-result__top">
+                <span class="zone-badge"><i class="bx bxs-flame"></i> Target Zona FatMax</span>
+                <span class="fm-hrmax-tag" id="fmHrmaxLabel">HRmax ~190 bpm</span>
+              </div>
+              <div class="fm-bpm-big" id="fmBpmRange">131 &ndash; 144 <span>BPM</span></div>
+              <p class="fm-bpm-sub" id="fmPeakBpm">Titik puncak oksidasi lemak di ~138 BPM (73% HRmax)</p>
+            </div>
+
+            <!-- Fuel Mix Visual Bar -->
+            <div class="fuel-mix">
+              <div class="fuel-mix__head">
+                <span><i class="bx bxs-circle fuel-dot--orange"></i> Lemak <strong id="fmFatPctLabel">55%</strong></span>
+                <span>Karbohidrat <strong id="fmCarbPctLabel">45%</strong> <i class="bx bxs-circle fuel-dot--sky"></i></span>
+              </div>
+              <div class="fuel-bar">
+                <div class="fuel-bar__fat" id="fmFatBar" style="width: 55%"></div>
+                <div class="fuel-bar__carb" id="fmCarbBar" style="width: 45%"></div>
+              </div>
+            </div>
+
+            <!-- Output Metrics Grid -->
+            <div class="fm-metrics-grid">
+              <div class="fm-metric">
+                <small>Lemak Terbakar</small>
+                <strong class="text-orange" id="fmFatGrams">20.6 g</strong>
+              </div>
+              <div class="fm-metric">
+                <small>Total Kalori</small>
+                <strong id="fmTotalKcal">337 kkal</strong>
+              </div>
+              <div class="fm-metric">
+                <small>Estimasi Durasi</small>
+                <strong id="fmDuration">35 mnt</strong>
+              </div>
+              <div class="fm-metric">
+                <small>Laju Oksidasi</small>
+                <strong id="fmFatRate">0.59 g/mnt</strong>
+              </div>
+            </div>
+
+            <!-- Dynamic Purwokerto Route Recommendation -->
+            <div class="fm-route-match">
+              <div>
+                <small>Rekomendasi Rute Purwokerto</small>
+                <strong id="fmRouteAdvice">GOR Satria Loop (5.0 KM) &mdash; Datar untuk jaga HR stabil</strong>
+              </div>
+              <a href="https://maps.google.com/?q=GOR+Satria+Purwokerto" target="_blank" rel="noopener noreferrer" id="fmRouteLink" class="fm-map-icon" aria-label="Buka rute rekomendasi di Google Maps">
+                <i class="bx bx-navigation"></i>
+              </a>
+            </div>
+
+            <!-- Saved Cache History -->
+            <div class="fm-history">
+              <div class="fm-history__head">
+                <span><i class="bx bx-history"></i> Riwayat Tersimpan di Cache</span>
+                <button type="button" class="fm-clear-history" id="fmClearHistory">Bersihkan</button>
+              </div>
+              <div class="fm-history__list" id="fmHistoryList">
+                <p class="fm-history-empty">Belum ada riwayat tersimpan. Klik "Simpan ke Riwayat Cache" untuk mencatat sesi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Weekly Community Schedule -->
+    <section class="section section--tinted" id="jadwal">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Agenda Rutin</span>
+            <h2>Jadwal Latihan Mingguan</h2>
+            <p>Datang langsung ke titik kumpul sesuai sesi yang cocok dengan target pace kamu.</p>
+          </div>
+          <a href="https://www.strava.com/clubs" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="bx bx-calendar-check"></i>
+            <span>Cek RSVP di Strava</span>
+          </a>
+        </div>
+
+        <div class="schedule-grid">
+          <article class="schedule-card" data-reveal>
+            <div class="schedule-day">Selasa &bull; 18.30 WIB</div>
+            <h3>Track Interval</h3>
+            <p>Latihan kecepatan 400m &ndash; 800m dengan pacer terstruktur untuk meningkatkan VO2 max.</p>
+            <div class="schedule-footer">
+              <span><i class="bx bx-map"></i> Lintasan GOR Satria</span>
+              <a href="https://maps.google.com/?q=GOR+Satria+Purwokerto" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi GOR Satria">
+                <i class="bx bx-right-arrow-alt"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="schedule-card" data-reveal>
+            <div class="schedule-day">Kamis &bull; 18.45 WIB</div>
+            <h3>Thursday Tempo</h3>
+            <p>Lari ritme stabil 6&ndash;8 KM menyusuri koridor kota dengan lampu jalan terang dan aman.</p>
+            <div class="schedule-footer">
+              <span><i class="bx bx-map"></i> Menara Teratai</span>
+              <a href="https://maps.google.com/?q=Menara+Teratai+Purwokerto" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi Menara Teratai">
+                <i class="bx bx-right-arrow-alt"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="schedule-card" data-reveal>
+            <div class="schedule-day">Sabtu &bull; 05.30 WIB</div>
+            <h3>Easy Social Run</h3>
+            <p>Pace santai ramah pemula (conversational pace) dilanjutkan ngopi bersama di sekitar kampus.</p>
+            <div class="schedule-footer">
+              <span><i class="bx bx-map"></i> Kampus Unsoed</span>
+              <a href="https://maps.google.com/?q=Universitas+Jenderal+Soedirman+Purwokerto" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi Unsoed">
+                <i class="bx bx-right-arrow-alt"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="schedule-card" data-reveal>
+            <div class="schedule-day">Minggu &bull; 05.15 WIB</div>
+            <h3>Sunday Long Run</h3>
+            <p>Sesi ketahanan 12&ndash;21 KM persiapan PWTHM, JRF, hingga Borobudur Marathon dengan water station mandiri.</p>
+            <div class="schedule-footer">
+              <span><i class="bx bx-map"></i> Alun-Alun Purwokerto</span>
+              <a href="https://maps.google.com/?q=Alun+Alun+Purwokerto" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi Alun-Alun Purwokerto">
+                <i class="bx bx-right-arrow-alt"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Pace Zone Reference -->
+    <section class="section section--dark" id="zona">
+      <div class="container">
+        <div class="section-head section-head--dark" data-reveal>
+          <div>
+            <span class="section-tag section-tag--dark">Panduan Latihan</span>
+            <h2>Referensi Zona Pace &amp; Intensitas</h2>
+            <p>Klik zona latihan untuk melihat panduan denyut jantung, tingkat usaha (RPE), dan manfaat fisiologisnya.</p>
+          </div>
+        </div>
+
+        <div class="zone-tabs" id="zoneTabs" role="tablist" data-reveal>
+          <button class="zone-btn is-active" data-zone="z2" role="tab" aria-selected="true">Z2 &bull; Easy</button>
+          <button class="zone-btn" data-zone="z3" role="tab" aria-selected="false">Z3 &bull; Tempo</button>
+          <button class="zone-btn" data-zone="z4" role="tab" aria-selected="false">Z4 &bull; Threshold</button>
+          <button class="zone-btn" data-zone="z5" role="tab" aria-selected="false">Z5 &bull; Interval</button>
+        </div>
+
+        <div class="zone-panel" id="zonePanel" data-reveal>
+          <div class="zone-panel__main">
+            <span class="zone-badge" id="zoneLabel">Zona 2 &bull; Aerobic Base</span>
+            <h3 id="zoneTitle">Easy &amp; Recovery Run</h3>
+            <p id="zoneDesc">Fondasi utama pelari jarak jauh. Kamu masih bisa berbicara kalimat penuh dengan nyaman saat berlari di intensitas ini.</p>
+          </div>
+
+          <div class="zone-panel__stats">
+            <div class="zone-stat">
+              <small>Target HR</small>
+              <strong id="zoneHr">65% &ndash; 75% Max HR</strong>
+            </div>
+            <div class="zone-stat">
+              <small>Skala RPE</small>
+              <strong id="zoneRpe">3 &ndash; 4 / 10</strong>
+            </div>
+            <div class="zone-stat">
+              <small>Rekomendasi Rute</small>
+              <strong id="zoneRoute">Unsoed / GOR Satria</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Purwokerto Runner Ecosystem Directory -->
+    <section class="section" id="ekosistem">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Direktori Lokal</span>
+            <h2>Ekosistem Pelari Purwokerto</h2>
+            <p>Kumpulan tautan eksternal penting untuk komunitas, dokumentasi foto, recovery, dan spot kumpul.</p>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <a href="https://www.strava.com/clubs" target="_blank" rel="noopener noreferrer" class="eco-card" data-reveal>
+            <div class="eco-icon"><i class="bx bx-cycling"></i></div>
+            <h3>Klub Strava Resmi</h3>
+            <p>Pantau rekap kilometer mingguan dan tantang diri bersama pelari Banyumas lainnya.</p>
+            <span class="eco-cta">Buka Strava <i class="bx bx-link-external"></i></span>
+          </a>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="eco-card" data-reveal>
+            <div class="eco-icon"><i class="bx bx-camera"></i></div>
+            <h3>Galeri Fotografer Lari</h3>
+            <p>Temukan dokumentasi aksi lari Minggu pagi di GOR Satria dan rute Menara Teratai.</p>
+            <span class="eco-cta">Lihat Galeri <i class="bx bx-link-external"></i></span>
+          </a>
+
+          <a href="https://maps.google.com/?q=Fisioterapi+Purwokerto" target="_blank" rel="noopener noreferrer" class="eco-card" data-reveal>
+            <div class="eco-icon"><i class="bx bx-first-aid"></i></div>
+            <h3>Sport Massage &amp; Physio</h3>
+            <p>Direktori lokasi fisioterapi olahraga di sekitar Purwokerto untuk pemulihan pasca-race.</p>
+            <span class="eco-cta">Cari di Maps <i class="bx bx-link-external"></i></span>
+          </a>
+
+          <a href="https://maps.google.com/?q=Coffee+Shop+Purwokerto" target="_blank" rel="noopener noreferrer" class="eco-card" data-reveal>
+            <div class="eco-icon"><i class="bx bx-coffee"></i></div>
+            <h3>Spot Kopi Post-Run</h3>
+            <p>Daftar kedai kopi buka pagi di dekat Alun-Alun dan GOR Satria untuk ngobrol setelah lari.</p>
+            <span class="eco-cta">Jelajahi Spot <i class="bx bx-link-external"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: FAQ Accordion -->
+    <section class="section section--tinted" id="faq">
+      <div class="container faq-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-tag">Tanya Jawab</span>
+            <h2>Pertanyaan Umum</h2>
+            <p>Informasi ringkas sebelum ikut berlari bersama komunitas inforrun Purwokerto.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item is-open">
+            <button class="faq-trigger" aria-expanded="true">
+              <span>Apakah pemula dengan pace santai boleh ikut sesi mingguan?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>Tentu saja. Setiap sesi Easy Run hari Sabtu dan Long Run hari Minggu selalu memiliki kelompok pace santai (7:30&ndash;9:00 min/km) dan sweeper agar tidak ada pelari yang tertinggal.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Apakah data kalkulator FatMax disimpan ke server?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>Tidak. Seluruh angka dan riwayat kalkulator FatMax hanya disimpan secara lokal di cache browser (localStorage) perangkatmu dan bisa dihapus kapan saja lewat tombol Reset Cache.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Bagaimana cara ikut rombongan race luar kota seperti JRF atau Borobudur Marathon?</span>
+              <i class="bx bx-plus"></i>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>Pendaftaran tiket lomba dilakukan langsung pada situs resmi masing-masing penyelenggara yang tertaut di bagian Kalender Event. Koordinasi keberangkatan bareng dari Purwokerto diumumkan di grup komunitas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand">
+          <span class="brand-mark"><i class="bx bx-run"></i></span>
+          <span class="brand-text">infor<strong>run</strong></span>
+        </a>
+        <p>Komunitas lari minimalis &amp; direktori informasi pelari Purwokerto, Banyumas.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.strava.com/clubs" target="_blank" rel="noopener noreferrer" aria-label="Strava">
+          <i class="bx bx-line-chart"></i> Strava
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="bx bxl-instagram"></i> Instagram
+        </a>
+        <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="bx bxl-whatsapp"></i> WhatsApp
+        </a>
+        <a href="https://maps.google.com/?q=Purwokerto" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Purwokerto">
+          <i class="bx bx-map"></i> Purwokerto
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="currentYear">2026</span> inforrun Purwokerto. Run Consistent, Stay Local.</span>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#beranda" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i class="bx bx-up-arrow-alt"></i>
+  </a>
+
+  <!-- Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
